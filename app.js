@@ -68,6 +68,7 @@
     themeBtn.textContent = dark ? '☀️ فاتح' : '🌙 غامق';
   }
   themeBtn.addEventListener('click', function () {
+    try { localStorage.setItem('dp-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); } catch (e) {}
     root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     paint();
   });
