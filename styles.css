@@ -66,7 +66,7 @@ body {
 .doctor { display:block; margin-top:4px; font-size:13px; color:var(--meta); }
 .chev { color:var(--meta); transition:transform .18s ease; }
 .head[aria-expanded='true'] .chev { transform:rotate(180deg); }
-.body { border-top:1px solid var(--border); padding:12px 16px 14px; animation:unfold .3s cubic-bezier(.2,.7,.2,1) both; }
+.body { border-top:1px solid var(--border); padding:12px 16px 14px; animation:unfold .3s cubic-bezier(.2,.7,.2,1); }
 @keyframes unfold { from { max-height:0; opacity:0; } to { max-height:4000px; opacity:1; } }
 @media (prefers-reduced-motion: reduce) { .body { animation:none; } }
 .voice {
