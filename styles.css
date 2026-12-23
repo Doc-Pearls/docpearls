@@ -119,3 +119,19 @@ html[data-theme='dark'] .wordmark.wm-dark { display:block; }
   background:rgba(168,120,28,.10); border:1px solid var(--rule); border-radius:999px;
   text-decoration:none; }
 .report:hover { background:rgba(168,120,28,.18); color:var(--ink); }
+
+/* ---------- drill-down: tiles, breadcrumb ---------- */
+.crumb { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; margin:14px 0 4px; font-size:13px; color:var(--meta); }
+.crumb a { color:var(--gold-soft); text-decoration:none; }
+.crumb a:hover { text-decoration:underline; text-underline-offset:3px; }
+.crumb b { font-weight:650; color:var(--ink); }
+.crumb-sep { color:var(--border); }
+
+.tiles { display:grid; grid-template-columns:1fr; gap:12px; margin:14px 0 6px; }
+.tile { display:flex; flex-direction:column; gap:4px; padding:16px 18px; background:var(--card);
+  border:1px solid var(--border); border-radius:14px; text-decoration:none; color:inherit; }
+.tile:hover { border-color:var(--gold-soft); }
+.tile-ar { font-size:19px; font-weight:700; color:var(--ink); }
+.tile-en { font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--meta); }
+.tile-meta { font-size:13px; color:var(--gold-soft); }
+@media (min-width:768px) { .tiles { grid-template-columns:1fr 1fr; } }
