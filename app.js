@@ -135,10 +135,14 @@
   function track() {
     try {
       var h = (location.hash || '').replace(/^#\/?/, '');
-      var path = h ? '/' + h : '/';
-      if (window.goatcounter && window.goatcounter.count) {
-        window.goatcounter.count({ path: path, title: document.title, event: false });
-      } else if (trackTries < 12) {
+      var path = h ? '/docpearls/' + h : '/docpearls/';
+      if (window.umami && typeof window.umami.track === 'function') {
+        window.umami.track(function (props) {
+          props.url = path;
+          props.title = document.title;
+          return props;
+        });
+      } else if (trackTries < 20) {
         trackTries++;
         setTimeout(track, 250);
       }
