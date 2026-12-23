@@ -128,7 +128,22 @@
   }
 
   q.addEventListener('input', render);
-  window.addEventListener('hashchange', render);
+  window.addEventListener('hashchange', function () { render(); track(); });
+
+  /* ---- analytics: count each SPA route as its own path ---- */
+  var trackTries = 0;
+  function track() {
+    try {
+      var h = (location.hash || '').replace(/^#\/?/, '');
+      var path = h ? '/' + h : '/';
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: path, title: document.title, event: false });
+      } else if (trackTries < 12) {
+        trackTries++;
+        setTimeout(track, 250);
+      }
+    } catch (e) {}
+  }
 
   /* ---- theme ---- */
   var themeBtn = document.getElementById('theme');
@@ -144,4 +159,5 @@
   paint();
 
   render();
+  track();
 })();
