@@ -1,6 +1,13 @@
 (function () {
   var cards = [].slice.call(document.querySelectorAll('.card'));
+  var groups = [].slice.call(document.querySelectorAll('.group'));
+  var tiles = document.getElementById('tiles');
+  var crumb = document.getElementById('crumb');
+  var q = document.getElementById('q');
+  var hint = document.getElementById('hint');
+  var root = document.documentElement;
 
+  /* ---- card behaviour ---- */
   cards.forEach(function (card) {
     var head = card.querySelector('.head');
     var body = card.querySelector('.body');
@@ -21,28 +28,91 @@
     }
   });
 
-  var chips = [].slice.call(document.querySelectorAll('.chipbtn'));
-  var groups = [].slice.call(document.querySelectorAll('.group'));
-  var q = document.getElementById('q');
-  var hint = document.getElementById('hint');
-  var activeSub = 'all';
+  function setOpen(card, open) {
+    var head = card.querySelector('.head');
+    var body = card.querySelector('.body');
+    head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    body.hidden = !open;
+  }
 
-  function apply() {
+  /* ---- routing ---- */
+  function parse() {
+    var h = (location.hash || '').replace(/^#\/?/, '');
+    var p = h.split('/').filter(Boolean);
+    if (p[0] === 's' && p[1]) {
+      return p[2] ? { v: 'lecture', sub: p[1], id: p[2] } : { v: 'subject', sub: p[1] };
+    }
+    return { v: 'home' };
+  }
+
+  function subName(group) {
+    var el = group.querySelector('.ghead span');
+    return el ? el.textContent : group.getAttribute('data-sub');
+  }
+
+  function crumbLink(label, href) {
+    var a = document.createElement('a');
+    a.textContent = label;
+    a.href = href;
+    return a;
+  }
+
+  function drawCrumb(r) {
+    if (r.v === 'home') { crumb.hidden = true; crumb.innerHTML = ''; return; }
+    var group = groups.filter(function (g) { return g.getAttribute('data-sub') === r.sub; })[0];
+    crumb.hidden = false;
+    crumb.innerHTML = '';
+    crumb.appendChild(crumbLink('الكل', '#/'));
+    function sep() {
+      var s = document.createElement('span');
+      s.className = 'crumb-sep';
+      s.textContent = '/';
+      crumb.appendChild(s);
+    }
+    if (r.v === 'subject') {
+      sep();
+      var b = document.createElement('b');
+      b.textContent = group ? subName(group) : r.sub;
+      crumb.appendChild(b);
+      return;
+    }
+    sep();
+    crumb.appendChild(crumbLink(group ? subName(group) : r.sub, '#/s/' + r.sub));
+    sep();
+    var card = cards.filter(function (c) { return c.getAttribute('data-id') === r.id; })[0];
+    var eb = card ? card.querySelector('.eyebrow') : null;
+    var b2 = document.createElement('b');
+    b2.textContent = eb ? eb.textContent : 'محاضرة';
+    crumb.appendChild(b2);
+  }
+
+  function render() {
+    var r = parse();
     var term = (q.value || '').trim().toLowerCase();
     var shown = 0;
+
+    tiles.hidden = !(r.v === 'home' && !term);
+
     groups.forEach(function (group) {
       var sub = group.getAttribute('data-sub');
-      var subOk = activeSub === 'all' || activeSub === sub;
+      var subOk = r.v === 'home' || sub === r.sub;
       var any = 0;
       [].slice.call(group.querySelectorAll('.card')).forEach(function (card) {
         var textOk = !term || (card.getAttribute('data-text') || '').toLowerCase().indexOf(term) !== -1;
         var vis = subOk && textOk;
+        if (r.v === 'lecture') vis = vis && card.getAttribute('data-id') === r.id;
         card.hidden = !vis;
-        if (vis) any++;
+        if (vis) {
+          any++;
+          if (r.v === 'lecture') setOpen(card, true);
+        }
       });
       group.hidden = any === 0;
       shown += any;
     });
+
+    drawCrumb(r);
+
     if (term) {
       hint.hidden = false;
       hint.textContent = shown ? (shown + ' محاضرة فيها «' + q.value.trim() + '»') : ('مفيش حاجة فيها «' + q.value.trim() + '»');
@@ -51,18 +121,11 @@
     }
   }
 
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      chips.forEach(function (c) { c.classList.remove('on'); });
-      chip.classList.add('on');
-      activeSub = chip.getAttribute('data-sub');
-      apply();
-    });
-  });
-  q.addEventListener('input', apply);
+  q.addEventListener('input', render);
+  window.addEventListener('hashchange', render);
 
+  /* ---- theme ---- */
   var themeBtn = document.getElementById('theme');
-  var root = document.documentElement;
   function paint() {
     var dark = root.getAttribute('data-theme') === 'dark';
     themeBtn.textContent = dark ? '☀️ فاتح' : '🌙 غامق';
@@ -73,4 +136,6 @@
     paint();
   });
   paint();
+
+  render();
 })();
