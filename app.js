@@ -111,6 +111,12 @@
       shown += any;
     });
 
+    [].slice.call(document.querySelectorAll('.subnav-i')).forEach(function (a) {
+      var href = a.getAttribute('href');
+      var on = href === '#/' ? r.v === 'home' : href === '#/s/' + r.sub;
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+
     drawCrumb(r);
 
     if (term) {
