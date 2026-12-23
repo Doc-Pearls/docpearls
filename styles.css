@@ -165,3 +165,6 @@ html[data-theme='dark'] .wordmark.wm-dark { display:block; }
 .src, .gsrc { display:block; }
 .src b { margin-inline-end:6px; }
 .srclink { margin-inline-start:8px; white-space:nowrap; }
+
+/* شيب نوع النقطة (OSCE / Oral / Trap …) */
+.ptag { display:inline-block; margin-inline-end:6px; padding:1px 6px; border-radius:6px; border:1px solid rgba(168,120,28,.45); color:var(--gold); font-size:10.5px; font-weight:700; letter-spacing:.03em; vertical-align:1px; }
