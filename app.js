@@ -111,10 +111,17 @@
       shown += any;
     });
 
+    var nav = document.getElementById('subnav');
     [].slice.call(document.querySelectorAll('.subnav-i')).forEach(function (a) {
       var href = a.getAttribute('href');
       var on = href === '#/' ? r.v === 'home' : href === '#/s/' + r.sub;
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (on && nav) {
+        var ar = a.getBoundingClientRect(), nr = nav.getBoundingClientRect();
+        if (ar.left < nr.left || ar.right > nr.right) {
+          nav.scrollLeft += (ar.left - nr.left) - (nr.width - ar.width) / 2;
+        }
+      }
     });
 
     drawCrumb(r);
