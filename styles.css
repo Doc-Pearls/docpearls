@@ -137,3 +137,10 @@ html[data-theme='dark'] .wordmark.wm-dark { display:block; }
 @media (min-width:768px) { .tiles { grid-template-columns:1fr 1fr; } }
 
 [hidden] { display: none !important; }
+
+
+/* ---------- subject strip ---------- */
+.subnav { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; max-width: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 14px 0 10px; padding-bottom: 2px; }
+.subnav::-webkit-scrollbar { display: none; }
+.subnav-i { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 38px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--ink); text-decoration: none; font-size: 14.5px; white-space: nowrap; }
+.subnav-i[aria-current='page'] { background: var(--gold); color: #fffdf8; border-color: var(--gold); font-weight: 650; }
