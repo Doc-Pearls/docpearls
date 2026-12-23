@@ -173,5 +173,5 @@ html[data-theme='dark'] .wordmark.wm-dark { display:block; }
 .pts li { display:flex; gap:8px; align-items:baseline; }
 .pts li .pbody { display:flex; gap:7px; align-items:baseline; flex:1 1 auto; min-width:0; }
 .pts li .ptext { flex:1 1 auto; min-width:0; }
-.pts li.en .ptext { unicode-bidi:plaintext; text-align:right; }
 .pts li .ptag { flex:0 0 auto; white-space:nowrap; }
+.pts li.en .ptext { unicode-bidi:plaintext; text-align:right; }
