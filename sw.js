@@ -1,4 +1,4 @@
-const CACHE = 'docpearls-202612231449';
+const CACHE = 'docpearls-202612231634';
 const FALLBACK = './index.html';
 const CORE = [
   './',
