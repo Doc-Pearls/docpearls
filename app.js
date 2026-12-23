@@ -95,7 +95,7 @@
 
     groups.forEach(function (group) {
       var sub = group.getAttribute('data-sub');
-      var subOk = r.v === 'home' || sub === r.sub;
+      var subOk = r.v === 'home' ? Boolean(term) : sub === r.sub;
       var any = 0;
       [].slice.call(group.querySelectorAll('.card')).forEach(function (card) {
         var textOk = !term || (card.getAttribute('data-text') || '').toLowerCase().indexOf(term) !== -1;
