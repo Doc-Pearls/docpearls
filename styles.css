@@ -160,3 +160,8 @@ html[data-theme='dark'] .wordmark.wm-dark { display:block; }
 /* مصدر جوه جروب (بوست قناة) */
 .gsrc { margin:6px 0 0; font-size:12px; color:var(--meta); display:flex; gap:6px; align-items:baseline; flex-wrap:wrap; }
 .gsrc a { color:var(--gold); }
+
+/* سطر المصدر: سطر واحد بيتكسر طبيعي بدل flex */
+.src, .gsrc { display:block; }
+.src b { margin-inline-end:6px; }
+.srclink { margin-inline-start:8px; white-space:nowrap; }
