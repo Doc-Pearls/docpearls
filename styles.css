@@ -112,3 +112,10 @@ html[data-theme='dark'] .wordmark.wm-dark { display:block; }
   .glabel { font-size:12.5px; }
   .src { font-size:11.5px; }
 }
+
+/* ---------- report button ---------- */
+.report { display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:9px 16px;
+  font-size:13.5px; font-weight:600; line-height:1; color:var(--gold-soft);
+  background:rgba(168,120,28,.10); border:1px solid var(--rule); border-radius:999px;
+  text-decoration:none; }
+.report:hover { background:rgba(168,120,28,.18); color:var(--ink); }
