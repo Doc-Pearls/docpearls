@@ -1,7 +1,29 @@
-const CACHE = 'docpearls-202612231353';
+const CACHE = 'docpearls-202612231357';
 const FALLBACK = './index.html';
+const CORE = [
+  './',
+  './index.html',
+  './styles.css',
+  './app.js',
+  './manifest.json',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './assets/favicon-16.png',
+  './assets/favicon-32.png',
+  './assets/docpearls-wide.svg',
+  './assets/docpearls-wide-dark.svg',
+  './assets/docpearls-icon-dark.svg'
+];
 
-self.addEventListener('install', function () { self.skipWaiting(); });
+self.addEventListener('install', function (e) {
+  e.waitUntil(
+    caches.open(CACHE).then(function (c) {
+      return Promise.all(CORE.map(function (u) {
+        return c.add(new Request(u, { cache: 'reload' })).catch(function () {});
+      }));
+    }).then(function () { return self.skipWaiting(); })
+  );
+});
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(
