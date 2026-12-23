@@ -144,3 +144,5 @@ html[data-theme='dark'] .wordmark.wm-dark { display:block; }
 .subnav::-webkit-scrollbar { display: none; }
 .subnav-i { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 38px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--ink); text-decoration: none; font-size: 14.5px; white-space: nowrap; }
 .subnav-i[aria-current='page'] { background: var(--gold); color: #fffdf8; border-color: var(--gold); font-weight: 650; }
+
+.empty-card { margin: 2px 0 12px; font-size: 15px; line-height: 1.7; color: var(--soft); }
