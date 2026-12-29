@@ -174,3 +174,100 @@
   render();
   track();
 })();
+
+/* ---- latest note (welcome card) ---- */
+(function () {
+  var MONTHS = { 'يناير':1,'فبراير':2,'مارس':3,'أبريل':4,'ابريل':4,'مايو':5,'يونيو':6,'يوليو':7,'أغسطس':8,'اغسطس':8,'سبتمبر':9,'أكتوبر':10,'اكتوبر':10,'نوفمبر':11,'ديسمبر':12 };
+  function en(s) { return String(s).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }); }
+
+  var best = null, bestKey = -1;
+  [].slice.call(document.querySelectorAll('.card')).forEach(function (card, i) {
+    var meta = card.querySelector('.meta');
+    if (!meta || !/نقطة/.test(meta.textContent)) return;
+    var pt = card.querySelector('.ptext');
+    if (!pt || !pt.textContent.trim()) return;
+    var date = null;
+    [].slice.call(meta.querySelectorAll('.chip')).forEach(function (c) {
+      var t = (c.textContent || '').trim();
+      var m = /^([0-9]{1,2})\s+(\S+)$/.exec(en(t));
+      if (m && MONTHS[m[2]]) date = { d: +m[1], mo: MONTHS[m[2]], text: t };
+    });
+    if (!date) return;
+    var key = (date.mo * 100 + date.d) * 1000 + i;
+    if (key > bestKey) { bestKey = key; best = { card: card, date: date, pt: pt }; }
+  });
+  if (!best) return;
+
+  var id = best.card.getAttribute('data-id');
+  var sub = best.card.getAttribute('data-sub');
+  var key2 = 'dp-latest-dismissed';
+  var stamp = id + '|' + best.date.mo + '-' + best.date.d;
+  try { if (localStorage.getItem(key2) === stamp) return; } catch (e) {}
+
+  var css = ''
+    + '.latest{position:fixed;inset-inline-start:14px;bottom:14px;z-index:60;max-width:340px;'
+    + 'background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;'
+    + 'box-shadow:0 10px 28px rgba(43,36,22,.16);color:var(--ink);font-size:14px;'
+    + 'animation:latestIn .28s cubic-bezier(.2,.7,.2,1) both}'
+    + '@keyframes latestIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}'
+    + '.latest-x{position:absolute;inset-inline-end:4px;top:2px;background:none;border:0;font:inherit;'
+    + 'font-size:20px;line-height:1;color:var(--meta);cursor:pointer;padding:4px 9px;border-radius:9px}'
+    + '.latest-x:hover{background:var(--chip);color:var(--ink)}'
+    + '.latest-k{margin:0 0 5px;display:flex;gap:7px;align-items:center;font-size:11.5px;font-weight:700;'
+    + 'letter-spacing:.6px;color:var(--gold-soft)}'
+    + '.latest-d{font-weight:600;letter-spacing:0;color:var(--meta)}'
+    + '.latest-t{margin:0 0 6px;font-size:13px;line-height:1.5;color:var(--soft)}'
+    + '.latest-p{margin:0 0 9px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:4;'
+    + '-webkit-box-orient:vertical;overflow:hidden}'
+    + '.latest-a{font-size:13px;font-weight:700;color:var(--gold-soft);text-decoration:none;'
+    + 'border-bottom:1px solid var(--border);padding-bottom:1px}'
+    + '.latest-a:hover{border-bottom-color:var(--gold)}'
+    + 'body.has-latest{padding-bottom:170px}'
+    + '@media (max-width:640px){.latest{inset-inline:12px;max-width:none;bottom:12px;font-size:13.5px}'
+    + 'body.has-latest{padding-bottom:190px}}'
+    + '@media (prefers-reduced-motion:reduce){.latest{animation:none}}';
+  var st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  var el = document.createElement('aside');
+  el.className = 'latest';
+  el.setAttribute('aria-label', 'آخر تنبيه');
+
+  var x = document.createElement('button');
+  x.className = 'latest-x'; x.type = 'button'; x.setAttribute('aria-label', 'إغلاق'); x.textContent = '×';
+
+  var k = document.createElement('p');
+  k.className = 'latest-k';
+  k.appendChild(document.createTextNode('آخر تنبيه'));
+  var d = document.createElement('span');
+  d.className = 'latest-d'; d.textContent = best.date.text;
+  k.appendChild(d);
+
+  var t = document.createElement('p');
+  t.className = 'latest-t';
+  var group = document.querySelector('.group[data-sub="' + sub + '"] .ghead span');
+  var eb = best.card.querySelector('.eyebrow');
+  var ti = best.card.querySelector('.title');
+  t.textContent = [group ? group.textContent : '', eb ? eb.textContent : '', ti ? ti.textContent : '']
+    .filter(Boolean).join(' · ');
+
+  var p = document.createElement('p');
+  p.className = 'latest-p';
+  p.innerHTML = best.pt.innerHTML;
+
+  var a = document.createElement('a');
+  a.className = 'latest-a';
+  a.href = '#/s/' + sub + '/' + id;
+  a.textContent = 'افتح المحاضرة';
+
+  el.appendChild(x); el.appendChild(k); el.appendChild(t); el.appendChild(p); el.appendChild(a);
+  document.body.appendChild(el);
+  document.body.classList.add('has-latest');
+
+  x.addEventListener('click', function () {
+    try { localStorage.setItem(key2, stamp); } catch (e) {}
+    el.parentNode && el.parentNode.removeChild(el);
+    document.body.classList.remove('has-latest');
+  });
+})();
