@@ -281,3 +281,75 @@
     document.body.classList.remove('has-latest');
   });
 })();
+
+/* ---- update note (explicit, from #latest-note) ---- */
+(function () {
+  try {
+    var n = document.getElementById('latest-note');
+    if (!n || !n.dataset) return;
+    if (document.querySelector('.latest')) return;
+    var ds = n.dataset;
+    var key = 'dp-latest-note';
+    var stamp = (ds.date || '') + '|' + (ds.title || '');
+    try { if (localStorage.getItem(key) === stamp) return; } catch (e) {}
+
+    var css = document.getElementById('latest-css');
+    if (!css) {
+      css = document.createElement('style');
+      css.id = 'latest-css';
+      css.textContent = ''
+        + '.latest{position:fixed;inset-inline-start:14px;bottom:14px;z-index:60;max-width:340px;'
+        + 'background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;'
+        + 'box-shadow:0 10px 28px rgba(43,36,22,.16);color:var(--ink);font-size:14px}'
+        + '.latest-x{position:absolute;inset-inline-end:4px;top:2px;background:none;border:0;font:inherit;'
+        + 'font-size:20px;line-height:1;color:var(--meta);cursor:pointer;padding:4px 9px;border-radius:9px}'
+        + '.latest-x:hover{background:var(--chip);color:var(--ink)}'
+        + '.latest-k{margin:0 0 5px;display:flex;gap:7px;align-items:center;font-size:11.5px;font-weight:700;'
+        + 'letter-spacing:.6px;color:var(--gold-soft)}'
+        + '.latest-d{font-weight:600;letter-spacing:0;color:var(--meta)}'
+        + '.latest-t{margin:0 0 6px;font-size:13px;line-height:1.5;color:var(--soft)}'
+        + '.latest-p{margin:0 0 9px;line-height:1.65}'
+        + '.latest-a{font-size:13px;font-weight:700;color:var(--gold-soft);text-decoration:none;'
+        + 'border-bottom:1px solid var(--border);padding-bottom:1px}'
+        + 'body.has-latest{padding-bottom:170px}';
+      document.head.appendChild(css);
+    }
+
+    var el = document.createElement('aside');
+    el.className = 'latest';
+    el.setAttribute('aria-label', 'آخر تنبيه');
+
+    var x = document.createElement('button');
+    x.className = 'latest-x'; x.type = 'button'; x.setAttribute('aria-label', 'إغلاق'); x.textContent = '×';
+
+    var k = document.createElement('p');
+    k.className = 'latest-k';
+    k.appendChild(document.createTextNode('آخر تنبيه'));
+    var d = document.createElement('span');
+    d.className = 'latest-d'; d.textContent = ds.date || '';
+    k.appendChild(d);
+
+    var t = document.createElement('p');
+    t.className = 'latest-t';
+    t.textContent = ds.title || '';
+
+    var p = document.createElement('p');
+    p.className = 'latest-p';
+    p.innerHTML = ds.text || '';
+
+    var a = document.createElement('a');
+    a.className = 'latest-a';
+    a.href = ds.href || '#/';
+    a.textContent = ds.label || 'افتح';
+
+    el.appendChild(x); el.appendChild(k); el.appendChild(t); el.appendChild(p); el.appendChild(a);
+    document.body.appendChild(el);
+    document.body.classList.add('has-latest');
+
+    x.addEventListener('click', function () {
+      try { localStorage.setItem(key, stamp); } catch (e) {}
+      if (el.parentNode) el.parentNode.removeChild(el);
+      document.body.classList.remove('has-latest');
+    });
+  } catch (e) {}
+})();
