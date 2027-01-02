@@ -193,7 +193,7 @@
       if (m && MONTHS[m[2]]) date = { d: +m[1], mo: MONTHS[m[2]], text: t };
     });
     if (!date) return;
-    var key = (date.mo * 100 + date.d) * 1000 + i;
+    var key = ((date.mo >= 9 ? date.mo : date.mo + 12) * 100 + date.d) * 1000 + i;
     if (key > bestKey) { bestKey = key; best = { card: card, date: date, pt: pt }; }
   });
   if (!best) return;
@@ -255,6 +255,16 @@
   var p = document.createElement('p');
   p.className = 'latest-p';
   p.innerHTML = best.pt.innerHTML;
+
+  /* an explicit update note, when the page carries one, wins over the newest card */
+  var noteEl = document.getElementById('latest-note');
+  if (noteEl) {
+    var ds = noteEl.dataset || {};
+    if (ds.date) d.textContent = ds.date;
+    if (ds.title) t.textContent = ds.title;
+    if (ds.text) p.innerHTML = ds.text;
+    if (ds.href) { a.href = ds.href; a.textContent = ds.label || a.textContent; }
+  }
 
   var a = document.createElement('a');
   a.className = 'latest-a';
