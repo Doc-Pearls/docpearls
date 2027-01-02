@@ -256,6 +256,11 @@
   p.className = 'latest-p';
   p.innerHTML = best.pt.innerHTML;
 
+  var a = document.createElement('a');
+  a.className = 'latest-a';
+  a.href = '#/s/' + sub + '/' + id;
+  a.textContent = 'افتح المحاضرة';
+
   /* an explicit update note, when the page carries one, wins over the newest card */
   var noteEl = document.getElementById('latest-note');
   if (noteEl) {
@@ -265,11 +270,6 @@
     if (ds.text) p.innerHTML = ds.text;
     if (ds.href) { a.href = ds.href; a.textContent = ds.label || a.textContent; }
   }
-
-  var a = document.createElement('a');
-  a.className = 'latest-a';
-  a.href = '#/s/' + sub + '/' + id;
-  a.textContent = 'افتح المحاضرة';
 
   el.appendChild(x); el.appendChild(k); el.appendChild(t); el.appendChild(p); el.appendChild(a);
   document.body.appendChild(el);
